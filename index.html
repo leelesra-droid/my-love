@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Happy Valentine's Day 💖</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff0033, #ff3366, #ff66a3);
+            color: white;
+            overflow-x: hidden;
+            overflow-y: auto;
+            height: 100vh;
+        }
+
+        .container {
+            position: relative;
+            z-index: 5;
+            max-width: 800px;
+            margin: 100px auto;
+            padding: 40px;
+            background: rgba(255,255,255,0.25);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            box-shadow: 0 0 80px rgba(0,0,0,0.3);
+            text-align: center;
+            animation: fadeIn 2s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 70px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 25px rgba(255,255,255,1);
+        }
+
+        button {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            background: white;
+            color: #ff0033;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.4s ease;
+            font-weight: 600;
+        }
+
+        button:hover {
+            background: #ff0033;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .message {
+            margin-top: 40px;
+            font-size: 20px;
+            line-height: 1.9;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1.5s ease;
+        }
+
+        .message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .queen {
+            color: gold;
+            text-shadow: 0 0 15px gold, 0 0 40px gold;
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 15px gold; }
+            to { text-shadow: 0 0 50px gold; }
+        }
+
+        /* Petals */
+        .petal {
+            position: fixed;
+            top: -20px;
+            width: 15px;
+            height: 15px;
+            background: radial-gradient(circle at 30% 30%, #ff99aa, #ff0033);
+            border-radius: 50% 0 50% 50%;
+            transform: rotate(45deg);
+            animation: fall linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            from { transform: translateY(0) rotate(0deg); }
+            to { transform: translateY(120vh) rotate(360deg); }
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 50px; }
+            .container { margin: 60px 20px; padding: 25px; }
+            .message { font-size: 18px; }
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Happy Valentine's Day 💖</h1>
+
+    <button id="btn" onclick="showSurprise()">Open Your Surprise 💌</button>
+
+    <div id="surprise" class="message">
+        <h2>To my love, my heart, my everything 💘</h2>
+
+        Three years. Thousands of miles.<br>
+        And not a single day goes by without you in my thoughts.<br><br>
+
+        I may not have held your hand in person yet,<br>
+        but every message, every call, every late-night laugh<br>
+        has built something real, something beautiful.<br><br>
+
+        You are my sunshine across the distance,<br>
+        my dream that keeps me going, my heart that beats for us.<br><br>
+
+        I cannot wait for the day I finally get to see you,<br>
+        hold you close, and tell you all the things I’ve felt<br>
+        for these three amazing years.<br><br>
+
+        Until that day comes — know that my heart is yours completely.<br>
+        Happy Valentine’s Day, my love ❤️<br>
+        <strong>Forever yours.</strong>
+    </div>
+</div>
+
+<script>
+function showSurprise() {
+    document.getElementById("surprise").classList.add("show");
+    document.getElementById("btn").style.display = "none";
+}
+
+// Falling petals ×3
+for (let i = 0; i < 90; i++) {
+    let petal = document.createElement("div");
+    petal.className = "petal";
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.animationDuration = (8 + Math.random() * 5) + "s";
+    document.body.appendChild(petal);
+}
+
+// Love particle system (bouncing hearts)
+const hearts = ["❤️","💕","💖","💘","💗"];
+const particles = [];
+for (let i=0;i<40;i++){
+    const span = document.createElement("span");
+    span.className = "emoji";
+    span.innerHTML = hearts[Math.floor(Math.random()*hearts.length)];
+    span.style.fontSize = (15 + Math.random()*35) + "px";
+    span.style.position = "fixed";
+    span.style.left = Math.random() * window.innerWidth + "px";
+    span.style.top = Math.random() * window.innerHeight + "px";
+    document.body.appendChild(span);
+    particles.push({
+        el: span,
+        x: parseFloat(span.style.left),
+        y: parseFloat(span.style.top),
+        vx: (Math.random()*2-1)*2,
+        vy: (Math.random()*2-1)*2
+    });
+}
+
+function animateParticles(){
+    particles.forEach(p=>{
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if(p.x < 0 || p.x > window.innerWidth - parseFloat(p.el.style.fontSize)){
+            p.vx *= -1;
+        }
+        if(p.y < 0 || p.y > window.innerHeight - parseFloat(p.el.style.fontSize)){
+            p.vy *= -1;
+        }
+
+        p.el.style.left = p.x + "px";
+        p.el.style.top = p.y + "px";
+    });
+    requestAnimationFrame(animateParticles);
+}
+animateParticles();
+</script>
+
+</body>
+</html>
